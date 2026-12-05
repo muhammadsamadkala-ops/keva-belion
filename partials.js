@@ -147,10 +147,27 @@ function injectHeader(){
 `;
 }
 
+// "Find your scent" band, shown above the newsletter on the shop and product pages (same wording as the Shop menu).
+function quizBandHtml(){
+  if(!document.querySelector('.product-detail, #relatedRoot, main > .full-grid')) return '';
+  return `
+<section class="quiz-band" aria-label="Find your scent">
+  <div class="quiz-band-inner">
+    <div>
+      <div class="eyebrow">Not sure where to start?</div>
+      <h2>Find your scent</h2>
+      <p>Three quick questions, and we'll point you to the Kiva Belion fragrance that fits you best.</p>
+    </div>
+    <a class="btn btn-primary" href="quiz.html">Take the quiz <span class="btn-arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>`;
+}
+
 function injectFooterAndModals(){
   const el = document.getElementById('site-footer-modals');
   if(!el) return;
   el.outerHTML = `
+${quizBandHtml()}
 <!-- EMAIL UPDATES -->
 <section class="newsletter">
   <h2>Stay in the loop</h2>

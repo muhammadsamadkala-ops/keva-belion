@@ -543,6 +543,27 @@ function initScrollReveal(){
 }
 initScrollReveal();
 
+// pages with a hero (the home page) keep a taller newsletter band; the colour balance is tuned per page type
+document.body.classList.toggle('has-hero', !!document.querySelector('.hero'));
+
+// ---------- SCROLL PROGRESS BAR (thin red-to-gold line at the very top) ----------
+(function initScrollProgress(){
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let ticking = false;
+  function update(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+
 /* ============ MOTION LAYER (small, dependency-free, every part optional) ============ */
 (function(){
   try{

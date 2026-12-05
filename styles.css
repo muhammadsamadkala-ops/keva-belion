@@ -1136,3 +1136,324 @@ footer{border-top:1px solid var(--gold); padding:68px 28px 32px; background:var(
 .order-ref{font-size:1.6rem; font-weight:700; letter-spacing:.08em; color:var(--gold-bright) !important; margin:2px 0 14px !important; outline:none;}
 .order-confirm .order-summary{text-align:left; margin-top:6px;}
 .modal-submit:disabled{opacity:.65; cursor:wait;}
+
+/* ==========================================================================
+   THEME — Green 45% · Gold 45% · Red 10%
+   Green = brand green (hero, story, journey). Gold = champagne/gold surfaces
+   (header, collection, why, footer). Red = the logo red, kept for buttons,
+   badges, the ticker band and the newsletter band.
+   Everything is driven by the tokens below, so one place changes the whole site.
+   ========================================================================== */
+:root{
+  --green-1:#0a4a3c;  --green-2:#063a2f;  --green-3:#0e5c4b;
+  --gold-1:#f4ecd2;   --gold-2:#f4ecd2;   --gold-3:#fbf7e8;   --gold-line:#a07c2c;   --gold-accent:#c9a24a;
+  --red-1:#a9281d;    --red-2:#7a1912;    --red-bright:#e2493a;
+
+  --bg:var(--gold-2);
+  --bg-elev:var(--gold-3);
+  --bg-elev-2:#e1cc8e;
+  --line:rgba(6,58,47,.22);
+  --line-strong:rgba(6,58,47,.45);
+  --ink:#062b23;
+  --text:#0d3a2f;
+  --text-muted:#2c5045;
+  --gold:var(--gold-line);
+  --gold-bright:#5f430a;
+  --brand:var(--green-1);
+  --teal:var(--green-1);
+  --coral:var(--red-1);
+  --logo-red:var(--red-bright);
+  --wa:#0e6a47;
+}
+::selection{background:var(--red-1); color:#fff;}
+body{background:var(--gold-2);}
+
+/* ----- scopes: green sections and red band re-map the same tokens ----- */
+.hero, .about, .journey, .mega-clip, .preview-bar, .related, main > .full-grid, .quiz-band, .quiz-wrap, .faq-wrap, .policy-wrap{
+  --bg:var(--green-2); --bg-elev:var(--green-1); --bg-elev-2:var(--green-2);
+  --line:rgba(236,220,170,.24); --line-strong:rgba(236,220,170,.45);
+  --ink:#f6eed3; --text:#efe3bd; --text-muted:#d2c595;
+  --gold:var(--gold-accent); --gold-bright:#ecd28c; --brand:#ecd28c; --teal:#ecd28c; --coral:#ff9d8c;
+}
+.newsletter{
+  --bg:var(--red-2); --bg-elev:#8c1f17; --bg-elev-2:var(--red-2);
+  --line:rgba(246,238,211,.28); --line-strong:rgba(246,238,211,.5);
+  --ink:#f6eed3; --text:#f6eed3; --text-muted:#f0dcc0;
+  --gold:var(--gold-accent); --gold-bright:#f3d98f; --brand:#f6e4ae; --teal:#f3d98f; --coral:#ffd2c8;
+}
+
+/* ----- header ----- */
+header.site-nav{background:rgba(244,236,210,.97); border-bottom:1px solid var(--gold-line);}
+.preview-bar{background:var(--green-2);}
+.wordmark .wm-a, .wordmark .wm-b{color:var(--green-1);}
+.nav-link:hover, .nav-trigger[aria-expanded="true"]{color:var(--red-1);}
+.nav-pill{background:rgba(6,58,47,.10);}
+.nav-indicator{background:var(--red-1); height:3px;}
+.cart-count{background:var(--red-1); color:#fff;}
+
+/* ----- mega menu: deep green panel with gold text ----- */
+.mega-clip{background:var(--green-2); color:#f6eed3; border-color:rgba(217,184,102,.5);
+  box-shadow:inset 0 1px 0 rgba(236,210,140,.25), 0 40px 80px -26px rgba(3,30,24,.6), 0 8px 24px rgba(3,30,24,.2);}
+.mega-card-img{background:var(--green-1);}
+.mega-promo-cta{background:var(--red-1); color:#fff;}
+.mega-promo-cta:hover, .mega-promo-cta:focus-visible{background:var(--red-bright); color:#fff;}
+
+/* ----- hero: green night with gold light ----- */
+.hero{background:#04281f; border-bottom:3px solid var(--gold-accent);}
+.hero-bg{background:
+    radial-gradient(ellipse 52% 68% at 74% 50%, rgba(217,184,102,.34), transparent 72%),
+    radial-gradient(ellipse 60% 70% at 6% 104%, rgba(14,92,75,.7), transparent 70%),
+    radial-gradient(ellipse 95% 95% at 50% 45%, #0c5444 0%, #04281f 78%);}
+.eyebrow-pill{color:#ecd28c;}
+.eyebrow-pill::before{background:var(--red-bright);}
+.hero h1 .glow-line{color:#ecd28c;}
+.hero .btn-primary{background:var(--red-1); color:#fff; border-color:var(--red-1);}
+.hero .btn-primary:hover, .hero .btn-primary:focus-visible{background:var(--red-bright); border-color:var(--red-bright); box-shadow:0 14px 30px -12px rgba(226,73,58,.6);}
+.hero .btn-ghost{border-color:rgba(236,210,140,.7); color:#f6eed3;}
+.hero .btn-ghost:hover, .hero .btn-ghost:focus-visible{border-color:#ecd28c; color:#ecd28c; background:rgba(236,210,140,.1);}
+.hero .btn:focus-visible{outline-color:#ecd28c;}
+
+/* ----- buttons: red is the action colour ----- */
+.btn-primary{background:var(--red-1); color:#fff; border-color:var(--red-1);}
+.btn-primary:hover{background:var(--green-1); border-color:var(--green-1); color:#f6eed3;}
+.btn-ghost{border-color:var(--green-1); color:var(--green-1);}
+.btn-ghost:hover{background:var(--green-1); color:#f6eed3; border-color:var(--green-1);}
+.add-btn{background:var(--red-1); border-color:var(--red-1); color:#fff;}
+.add-btn:hover{background:var(--green-1); border-color:var(--green-1); color:#f6eed3;}
+.add-btn.added, .btn.added{background:var(--green-1); border-color:var(--green-1); color:#f6eed3;}
+.about .btn-primary, .journey .btn-primary{background:var(--red-1); border-color:var(--red-1); color:#fff;}
+.about .btn-primary:hover, .journey .btn-primary:hover{background:var(--gold-accent); border-color:var(--gold-accent); color:var(--green-2);}
+.newsletter .btn-primary{background:var(--gold-2); border-color:var(--gold-2); color:var(--green-2);}
+.newsletter .btn-primary:hover{background:#fff; border-color:#fff; color:var(--green-2);}
+.view-details-btn{text-decoration-color:var(--red-1);}
+.view-details-btn:hover{color:var(--red-1);}
+.sale-badge{background:var(--red-1); color:#fff;}
+.sale-badge.sold-badge{background:rgba(6,43,35,.9); color:#f6eed3;}
+
+/* ----- collection: gold ----- */
+.collection{background:var(--gold-1); --bg-elev:var(--gold-3); --bg-elev-2:#d9c88f; --line:rgba(6,58,47,.3);
+  --text-muted:#1f4439; --gold-bright:#4a3306;}
+.collection .size-tag{color:var(--red-1);}
+.collection .price{color:var(--green-2);}
+.carousel-arrow{background:var(--gold-3); color:var(--green-1); border-color:var(--green-1);}
+.carousel-arrow:hover{background:var(--green-1); color:#f6eed3;}
+
+/* ----- about / journey: green ----- */
+.about{background:var(--green-2); border-top:0;}
+.journey{background:var(--green-1); border-top:0; border-bottom:0;}
+.about-stats div strong{color:#ecd28c;}
+.about-visual img{box-shadow:0 18px 40px rgba(0,0,0,.4), 0 0 0 1px rgba(236,210,140,.4);}
+.journey-stage .stage-time{color:#ff9d8c;}
+.stage-bottle{box-shadow:0 10px 22px rgba(0,0,0,.35), 0 0 0 1px rgba(236,210,140,.35);}
+
+/* ----- why: light gold ----- */
+.why{background:var(--gold-2); border-top:0;}
+.why-rule{background:var(--red-1); height:2px; width:56px;}
+.why-icon{color:var(--red-1);}
+.why-card:hover{border-color:var(--red-1);}
+.why-card p a, .detail-meta a, .newsletter .newsletter-fine a{text-decoration-color:currentColor;}
+
+/* ----- reviews: gold ----- */
+.reviews{background:var(--gold-1); border-top:0; padding-top:56px; padding-bottom:64px; --bg:var(--gold-2); --bg-elev:var(--gold-3); --text-muted:#1f4439;}
+.review-stars{color:var(--red-1);}
+
+/* ----- newsletter: red band ----- */
+.newsletter{background:var(--red-2); border-top:3px solid var(--gold-accent); padding-top:100px; padding-bottom:100px;}
+.newsletter-form input[type=email]{background:var(--gold-3); color:#062b23;}
+.newsletter-form input[type=email]::placeholder{color:#47594f;}
+.newsletter-msg.ok{color:#d7f2c8;}
+
+/* ----- footer: gold, logo stays green ----- */
+footer{background:var(--gold-2); border-top:3px solid var(--green-1);}
+.footer-grid h4, .footer-grid h3{color:var(--green-1);}
+.footer-grid a:hover{color:var(--red-1);}
+.payment-note span.dot{background:var(--red-1);}
+.socials a{color:var(--green-1); border-color:var(--green-1);}
+.socials a:hover{background:var(--red-1); border-color:var(--red-1); color:#fff;}
+
+/* ----- inner pages ----- */
+.page-header{background:var(--gold-1); border-bottom:3px solid var(--green-1); --text-muted:#1f4439;}
+.page-header h1{color:var(--green-2);}
+.product-detail .detail-meta .dot{background:var(--red-1);}
+.faq-item summary::after{color:var(--red-1);}
+.quiz-card{background:var(--gold-3);}
+.quiz-progress span.done{background:var(--red-1);}
+.quiz-option:hover{border-color:var(--red-1); background:rgba(169,40,29,.08);}
+.note-chip{background:rgba(6,58,47,.12);}
+.sticky-order{background:rgba(236,220,170,.98); border-top:2px solid var(--green-1);}
+
+/* ----- cart drawer + checkout ----- */
+.overlay{background:rgba(3,30,24,.6);}
+.cart-drawer{background:var(--gold-2); border-left:3px solid var(--green-1);}
+.cart-foot{background:var(--gold-3);}
+.modal-box, .modal .modal-box{border:2px solid var(--green-1);}
+.pay-option.active{border-color:var(--red-1); background:rgba(169,40,29,.08);}
+.checkout-status{border-left-color:var(--red-1);}
+.whatsapp-float{background:#0e6a47;}
+
+/* ----- focus ----- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible{outline-color:var(--red-1);}
+.hero a:focus-visible, .about a:focus-visible, .journey a:focus-visible, .newsletter a:focus-visible, .mega-clip a:focus-visible{outline-color:#ecd28c;}
+
+/* ----- ticker band (red) ----- */
+.ticker{background:var(--red-1); color:var(--gold-3); overflow:hidden; border-bottom:3px solid var(--gold-accent); position:relative;}
+.ticker-track{display:flex; width:max-content;}
+.ticker ul{display:flex; list-style:none; flex:none;}
+.ticker li{
+  flex:none; padding:19px 34px; font:700 12.5px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; white-space:nowrap;
+  display:flex; align-items:center; gap:34px;
+}
+.ticker li::after{content:'✦'; color:var(--gold-accent); font-size:11px; letter-spacing:0;}
+.scroll-progress{position:fixed; top:0; left:0; width:100%; height:3px; z-index:9999; pointer-events:none;
+  background:linear-gradient(90deg, var(--red-1), var(--gold-accent)); transform-origin:0 50%; transform:scaleX(0);}
+@media (prefers-reduced-motion: reduce){
+  .ticker-track{width:auto; justify-content:center; flex-wrap:wrap;}
+  .ticker ul[aria-hidden="true"]{display:none;}
+  .ticker ul{flex-wrap:wrap; justify-content:center;}
+  .scroll-progress{display:none;}
+}
+
+/* ==========================================================================
+   MOTION — extra animations. Only transform / opacity are animated.
+   Everything here is switched off automatically for visitors who have
+   "reduce motion" turned on (the block above already disables all animation).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes tickerRun{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}}
+  @keyframes dust{from{transform:translate3d(0,0,0)} to{transform:translate3d(-24px,-46px,0)}}
+  @keyframes sweep{from{transform:translateX(-120%) skewX(-18deg)} to{transform:translateX(220%) skewX(-18deg)}}
+  @keyframes redPulse{0%{box-shadow:0 0 0 0 rgba(226,73,58,.55)} 70%{box-shadow:0 0 0 14px rgba(226,73,58,0)} 100%{box-shadow:0 0 0 0 rgba(226,73,58,0)}}
+
+  /* ticker slides continuously; pauses when the visitor points at it */
+  .ticker-track{animation:tickerRun 38s linear infinite;}
+  .ticker:hover .ticker-track{animation-play-state:paused;}
+
+  /* hero: the bottle breathes up and down, and gold dust drifts behind it */
+  .hero-bottle img{animation:floaty 7s ease-in-out 2.6s infinite;}
+  .hero::after{
+    content:''; position:absolute; inset:-60px; z-index:0; pointer-events:none; opacity:.8;
+    background:
+      radial-gradient(circle, rgba(236,210,140,.85) 0 1.5px, transparent 2.5px) 12% 18% / 190px 190px,
+      radial-gradient(circle, rgba(236,210,140,.6) 0 1px, transparent 2px) 63% 40% / 150px 150px,
+      radial-gradient(circle, rgba(236,210,140,.7) 0 2px, transparent 3px) 82% 70% / 230px 230px;
+    animation:dust 16s linear infinite alternate;
+  }
+  .hero.is-offscreen::after, .hero.is-offscreen .hero-bottle img{animation-play-state:paused;}
+
+  /* buttons: a soft gold shine passes across on hover */
+  .btn-primary, .add-btn{position:relative; overflow:hidden;}
+  .btn-primary::before, .add-btn::before{
+    content:''; position:absolute; top:0; bottom:0; left:0; width:38%; pointer-events:none;
+    background:linear-gradient(100deg, transparent, rgba(255,240,200,.45), transparent);
+    transform:translateX(-120%) skewX(-18deg);
+  }
+  .btn-primary:hover::before, .add-btn:hover::before, .btn-primary:focus-visible::before, .add-btn:focus-visible::before{animation:sweep .9s var(--ease);}
+  .newsletter .btn-primary, .hero .btn-primary{animation:redPulse 2.8s ease-out 3s 3;}
+
+  /* product cards: photo zooms, gold frame fades in, name turns red */
+  .product-card .bottle-wrap.photo-wrap::after{
+    content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+    box-shadow:inset 0 0 0 2px var(--green-1); opacity:0; transition:opacity .35s var(--ease);
+  }
+  .product-card:hover .bottle-wrap.photo-wrap::after{opacity:1;}
+  .product-card:hover .bottle-wrap.photo-wrap img{transform:scale(1.08);}
+  .product-card h3{transition:color .3s var(--ease), letter-spacing .4s var(--ease);}
+  .product-card:hover h3{color:var(--red-1); letter-spacing:.01em;}
+
+  /* why cards: icon hops, red line grows */
+  .why-icon svg{transition:transform .45s var(--ease);}
+  .why-card:hover .why-icon svg{transform:translateY(-5px) rotate(-8deg) scale(1.08);}
+
+  /* footer + nav links glide */
+  .footer-grid a{transition:color .2s var(--ease), transform .3s var(--ease);}
+  .footer-grid a:hover{transform:translateX(5px);}
+  .socials a{transition:color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease), transform .35s var(--ease);}
+  .socials a:hover{transform:translateY(-4px) rotate(-6deg);}
+  .whatsapp-float{transition:transform .35s var(--ease);}
+  .whatsapp-float:hover{transform:scale(1.1) rotate(-6deg);}
+  .about-stats div strong{transition:transform .4s var(--ease);}
+  .about-stats div:hover strong{transform:translateY(-4px);}
+}
+
+/* ----- spacing tuned so the page reads about 45% green / 45% gold / 10% red ----- */
+.about{padding-top:128px; padding-bottom:128px;}
+.journey{padding-top:128px; padding-bottom:128px;}
+.collection{padding-bottom:48px;}
+.why{padding-top:72px; padding-bottom:80px;}
+.reviews{padding-top:48px; padding-bottom:52px;}
+@media (max-width:900px){
+  .about, .journey{padding-top:88px; padding-bottom:88px;}
+  .why{padding-top:64px; padding-bottom:72px;}
+  .reviews{padding-top:44px; padding-bottom:48px;}
+}
+
+/* ==========================================================================
+   INNER PAGES — same three colours, balanced per page type
+   shop pages: green product grid · product page: green "you may also like"
+   text pages: green reading panel on gold · every page: red newsletter band
+   ========================================================================== */
+/* full-width bands without extra wrapper elements */
+.related, main > .full-grid, .quiz-band{box-shadow:0 0 0 100vmax var(--green-2); clip-path:inset(0 -100vmax);}
+.related, main > .full-grid, .quiz-band{background:var(--green-2);}
+.related{padding-top:72px; padding-bottom:96px; max-width:none; padding-left:max(28px, calc((100% - 1180px) / 2)); padding-right:max(28px, calc((100% - 1180px) / 2));}
+main > .full-grid{padding-top:72px; padding-bottom:96px;}
+.quiz-band{padding:64px 28px; margin-top:0;}
+.quiz-band-inner{max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;}
+.quiz-band h2{font-weight:300; font-size:clamp(1.7rem,3vw,2.3rem); margin:6px 0 8px;}
+.quiz-band p{color:var(--text-muted); max-width:520px;}
+.quiz-band .eyebrow{color:var(--red-bright);}
+/* shop pages: the product cards sit on the green grid */
+main > .full-grid .add-btn{background:var(--red-1); border-color:var(--red-1); color:#fff;}
+main > .full-grid .add-btn:hover, .related .add-btn:hover{background:var(--gold-accent); border-color:var(--gold-accent); color:var(--green-2);}
+.related .add-btn{background:var(--red-1); border-color:var(--red-1); color:#fff;}
+main > .full-grid .size-tag, .related .size-tag{color:var(--red-bright);}
+main > .full-grid .price, .related .price{color:#f6eed3;}
+main > .full-grid .view-details-btn, .related .view-details-btn{color:#f6eed3; text-decoration-color:var(--red-bright);}
+main > .full-grid .product-card:hover h3, .related .product-card:hover h3{color:#fff;}
+main > .full-grid .bottle-wrap.photo-wrap, .related .bottle-wrap.photo-wrap{background:var(--green-1);}
+.product-card .bottle-wrap.photo-wrap::after{box-shadow:inset 0 0 0 2px var(--gold-accent);}
+/* the collection page keeps its quiz band in gold so green and gold alternate */
+body:has(main > .full-grid) .quiz-band{--bg:var(--gold-1); --bg-elev:var(--gold-3); --line:rgba(6,58,47,.3); --line-strong:rgba(6,58,47,.45); --ink:#062b23; --text:#0d3a2f; --text-muted:#1f4439; --gold-bright:#4a3306; --brand:var(--green-1); --coral:var(--red-1);
+  background:var(--gold-1); box-shadow:0 0 0 100vmax var(--gold-1);}
+body:has(main > .full-grid) .quiz-band .eyebrow{color:var(--red-1);}
+body:has(main > .full-grid) .quiz-band .btn-primary{background:var(--red-1); color:#fff;}
+/* page headers */
+.page-header{padding-top:72px; padding-bottom:56px;}
+.page-header .crumb, .page-header .crumb a{color:#1f4439;}
+.page-header::after{content:''; display:block; width:56px; height:3px; background:var(--red-1); margin:26px auto 0;}
+/* text pages: green reading panel */
+.faq-wrap, .policy-wrap{
+  background:var(--green-2); border-radius:6px; padding:36px 44px 44px; margin:56px auto 72px;
+  width:calc(100% - 56px); box-shadow:0 18px 40px rgba(6,43,35,.25), 0 0 0 1px rgba(160,124,44,.5);
+}
+.faq-item summary, .policy-block h2, .faq-wrap h2, .policy-wrap h2{color:#ecd28c;}
+.policy-wrap a, .faq-wrap a{color:#f3d98f; text-decoration:underline; text-underline-offset:3px;}
+.policy-list strong{color:#f6eed3;}
+.policy-wrap .btn-primary, .faq-wrap .btn-primary{background:var(--red-1); color:#fff; border-color:var(--red-1);}
+.policy-wrap .btn-ghost, .faq-wrap .btn-ghost{border-color:#ecd28c; color:#ecd28c;}
+.policy-wrap .btn-ghost:hover, .faq-wrap .btn-ghost:hover{background:#ecd28c; color:var(--green-2);}
+.policy-wrap .btn-whatsapp, .faq-wrap .btn-whatsapp{background:var(--gold-accent); border-color:var(--gold-accent); color:var(--green-2);}
+/* quiz: green band, light card */
+.quiz-wrap{background:var(--green-2); box-shadow:0 0 0 100vmax var(--green-2); clip-path:inset(0 -100vmax); padding-top:56px; padding-bottom:72px; max-width:none;
+  padding-left:max(28px, calc((100% - 640px) / 2)); padding-right:max(28px, calc((100% - 640px) / 2));}
+.quiz-card{--bg:var(--gold-2); --bg-elev:var(--gold-3); --line:rgba(6,58,47,.25); --line-strong:rgba(6,58,47,.45); --ink:#062b23; --text:#0d3a2f; --text-muted:#2c5045; --gold-bright:#5f430a; --brand:var(--green-1); --coral:var(--red-1);
+  background:var(--gold-3); color:var(--text);}
+/* tighter red band on pages without a hero */
+body:not(.has-hero) .newsletter{padding-top:64px; padding-bottom:64px;}
+/* product page: green info panel behind the photo's caption strip */
+@media (max-width:900px){
+  .faq-wrap, .policy-wrap{padding:26px 22px 32px; margin:36px auto 52px; width:calc(100% - 32px);}
+  .related{padding-top:56px; padding-bottom:72px;}
+  main > .full-grid{padding-top:52px; padding-bottom:72px;}
+  .quiz-band{padding:48px 20px;}
+}
+.faq-wrap .faq-item summary::after{color:var(--red-bright);}
+
+/* ----- red as TEXT: darker on gold, lighter on green, so it stays readable ----- */
+:root{--red-on-gold:#86190f; --red-on-green:#ff8f7d;}
+.collection .size-tag, .review-stars, .view-details-btn:hover, body:has(main > .full-grid) .quiz-band .eyebrow{color:var(--red-on-gold);}
+.collection .view-details-btn:hover{color:var(--red-on-gold);}
+main > .full-grid .size-tag, .related .size-tag, .quiz-band .eyebrow{color:var(--red-on-green);}
+body:has(main > .full-grid) .quiz-band .eyebrow{color:var(--red-on-gold);}
+.journey-stage .stage-time{color:var(--red-on-green);}
