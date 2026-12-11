@@ -51,8 +51,8 @@ function socialLinksHTML(){
    Product cards come from data.js (ids below). */
 const MEGA_MENU = {
   shop: {
-    label:'Shop', title:'Shop perfumes', width:940, featured:['noir','blanc','ocean'],
-    promo:{eyebrow:'Not sure where to start?', title:'Find your scent', copy:"Three quick questions, and we'll point you to the Kiva Belion fragrance that fits you best.", label:'Take the quiz', href:'quiz.html'},
+    label:'Shop', title:'Shop perfumes', width:940, featured:['lady-aura','nura-men','zarnish'],
+    promo:{eyebrow:'Not sure where to start?', title:'Find your scent', copy:"One quick question, and we'll point you to the Kiva Belion fragrance that fits you best.", label:'Take the quiz', href:'quiz.html'},
     links:[
       {label:'All Perfumes',       href:'signature-collection.html'},
       {label:"Men's Collection",   href:'signature-collection.html?for=men'},
@@ -62,7 +62,7 @@ const MEGA_MENU = {
     foot:{text:'Questions about our perfumes?', label:'Read the FAQs', href:'faq.html'}
   },
   collections: {
-    label:'Collections', title:'Our collections', width:860, featured:['rouge','amber','vert'],
+    label:'Collections', title:'Our collections', width:860, featured:['zarnish','lady-aura','nura-men'],
     promo:{eyebrow:'The collection', title:'Signature collection', copy:'Mixed and bottled by us, in Karachi.', label:'View full collection', href:'signature-collection.html'},
     links:[
       {label:'Signature Collection', href:'signature-collection.html'},
@@ -156,7 +156,7 @@ function quizBandHtml(){
     <div>
       <div class="eyebrow">Not sure where to start?</div>
       <h2>Find your scent</h2>
-      <p>Three quick questions, and we'll point you to the Kiva Belion fragrance that fits you best.</p>
+      <p>One quick question, and we'll point you to the Kiva Belion fragrance that fits you best.</p>
     </div>
     <a class="btn btn-primary" href="quiz.html">Take the quiz <span class="btn-arrow" aria-hidden="true">→</span></a>
   </div>

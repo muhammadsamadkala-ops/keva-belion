@@ -1457,3 +1457,16 @@ body:not(.has-hero) .newsletter{padding-top:64px; padding-bottom:64px;}
 main > .full-grid .size-tag, .related .size-tag, .quiz-band .eyebrow{color:var(--red-on-green);}
 body:has(main > .full-grid) .quiz-band .eyebrow{color:var(--red-on-gold);}
 .journey-stage .stage-time{color:var(--red-on-green);}
+
+/* ===== Product video (product pages) ===== */
+.product-detail-visual{flex-direction:column; align-items:center; gap:22px;}
+.product-detail-visual:has(.detail-video){position:static;}
+.detail-video{display:block; width:100%; max-width:520px; aspect-ratio:16/9; background:#06241d; border-radius:var(--radius); border:1px solid var(--gold-line);}
+@media (max-width:900px){ .detail-video{max-width:420px;} }
+
+/* ===== Hero film (3 perfumes) ===== */
+.hero-visual:has(.hero-film){width:min(100%,560px);}
+.hero-film::after{display:none;}
+.hero-film video{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#06241d; border-radius:var(--radius); outline:1px solid var(--gold-accent); outline-offset:10px; box-shadow:0 30px 60px rgba(0,0,0,.35);}
+@media (max-width:900px){ .hero-visual:has(.hero-film){width:min(100%,420px);} }
+@media (max-width:640px){ .hero-visual:has(.hero-film){width:calc(100% - 24px); order:-1; margin-bottom:18px; margin-top:6px;} .hero-film video{outline-offset:6px;} }

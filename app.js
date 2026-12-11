@@ -10,6 +10,16 @@ document.querySelectorAll('.carousel-arrow').forEach(btn=>{
   });
 });
 
+// hide the arrows when every card already fits on screen
+function updateCarouselArrows(){
+  document.querySelectorAll('.carousel-arrow').forEach(btn=>{
+    const track = document.getElementById(btn.dataset.target);
+    btn.style.visibility = (track && track.scrollWidth > track.clientWidth + 4) ? '' : 'hidden';
+  });
+}
+window.addEventListener('load', updateCarouselArrows);
+window.addEventListener('resize', updateCarouselArrows);
+
 // ---------- CART STATE ----------
 // The bag is kept in this browser's localStorage so it survives moving between pages (every page of this
 // site is a separate page load). Only product ids and quantities are saved. Names and prices are always
@@ -699,4 +709,16 @@ document.body.classList.toggle('has-hero', !!document.querySelector('.hero'));
       else if(nl && nl.classList.contains('show')){ nl.classList.remove('show'); if(mt) mt.focus(); }
     });
   }catch(err){ /* motion is optional; never let it break the shop */ }
+})();
+
+
+// hero film: pause when scrolled out of view; with "reduce motion" it does not autoplay (play button shown)
+(function initHeroFilm(){
+  const v = document.querySelector('.hero-film video');
+  if(!v) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ v.play().catch(()=>{}); } else { v.pause(); } }), {threshold:.15}).observe(v);
+  }
 })();

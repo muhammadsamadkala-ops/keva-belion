@@ -15,30 +15,18 @@ const LIQUID = {
 };
 
 const PRODUCTS = [
-  {id:'noir', name:'Noir', notes:'Oud · Amber · Spice', price:8900, image:'assets/products/noir.jpg',
-   gender:'men', family:'woody', intensity:'bold',
-   desc:'Our darkest, most commanding scent. Smoky oud and warm amber wrapped in a spiced base — bold enough for winter nights, refined enough for daily wear.'},
-  {id:'blanc', name:'Blanc', notes:'White Florals · Musk', price:7200, image:'assets/products/blanc.jpg',
-   gender:'women', family:'floral', intensity:'light',
-   desc:'A luminous white-floral built around jasmine and clean musk. Soft, confident, and easy to wear from morning to evening.'},
-  {id:'ocean', name:'Ocean', notes:'Marine · Citrus · Ambergris', price:7800, image:'assets/products/ocean.jpg',
-   gender:'men', family:'fresh', intensity:'light',
-   desc:'Fresh marine notes over bright citrus, settling into a soft ambergris base. Our most refreshing scent — built for warm days.'},
-  {id:'rouge', name:'Rouge', notes:'Rose · Berries · Spice', price:8200, image:'assets/products/rouge.jpg',
-   gender:'women', family:'floral', intensity:'bold',
-   desc:'Deep rose and dark berries warmed with a touch of spice. Romantic and rich — one for evenings and special occasions.'},
-  {id:'vert', name:'Vert', notes:'Green Notes · Fig · Vetiver', price:7500, image:'assets/products/vert.jpg',
-   gender:'unisex', family:'fresh', intensity:'light',
-   desc:'Crisp green notes and fig, grounded in earthy vetiver. Clean, natural, and quietly confident — our take on a modern green scent.'},
-  {id:'amber', name:'Amber', notes:'Amber · Vanilla · Woods', price:8500, image:'assets/products/amber.jpg',
-   gender:'unisex', family:'sweet', intensity:'bold',
-   desc:'Warm amber and soft vanilla over a woody base. Cosy and enveloping — a natural fit for evenings.'},
-  {id:'fleur', name:'Fleur', notes:'Peony · Pink Florals · Musk', price:7400, image:'assets/products/fleur.jpg',
-   gender:'women', family:'floral', intensity:'light',
-   desc:'Soft peony and pink florals over a gentle musk base. Light, romantic, and effortless — an everyday floral that never feels heavy.'},
-  {id:'elegance', name:'Élégance', notes:'Iris · White Musk · Woods', price:9200, image:'assets/products/elegance.jpg',
-   gender:'unisex', family:'woody', intensity:'light',
-   desc:'Powdery iris and clean white musk over refined woods. Understated and sophisticated — our most versatile, unisex composition.'},
+  {id:'lady-aura', name:'Lady Aura', price:2599, compareAtPrice:4899, image:'assets/products/lady-aura.jpg',
+   video:'assets/videos/lady-aura.mp4', videoPoster:'assets/videos/lady-aura-poster.jpg',
+   gender:'women',
+   desc:'Lady Aura is a 50 ml Eau de Parfum for her, mixed and bottled by us in Karachi.'},
+  {id:'nura-men', name:'Nura Men', price:4999, compareAtPrice:7499, image:'assets/products/nura-men.jpg',
+   video:'assets/videos/nura-men.mp4', videoPoster:'assets/videos/nura-men-poster.jpg',
+   gender:'men',
+   desc:'Nura Men is a 50 ml Eau de Parfum for him, mixed and bottled by us in Karachi.'},
+  {id:'zarnish', name:'Zarnish', price:4250, compareAtPrice:6450, image:'assets/products/zarnish.jpg',
+   video:'assets/videos/zarnish.mp4', videoPoster:'assets/videos/zarnish-poster.jpg',
+   gender:'unisex',
+   desc:'Zarnish is a 50 ml Eau de Parfum for everyone, mixed and bottled by us in Karachi.'},
 ];
 
 const INSPIRED = [
@@ -69,14 +57,6 @@ const ALL_PRODUCTS = PRODUCTS.concat(SHOW_INSPIRED ? INSPIRED : []);   // SHOW_I
    Replace them with your real formula notes before launch.
    They are hidden on product pages while SHOW_FRAGRANCE_PYRAMID (partials.js) is false. */
 const PYRAMIDS = {
-  noir:        {top:['Spice'],          heart:['Oud'],                     base:['Amber']},
-  blanc:       {top:['Citrus Zest'],    heart:['Jasmine','White Florals'],  base:['Clean Musk']},
-  ocean:       {top:['Citrus'],         heart:['Marine Accord'],            base:['Ambergris']},
-  rouge:       {top:['Dark Berries'],   heart:['Rose'],                     base:['Warm Spice']},
-  vert:        {top:['Green Notes'],    heart:['Fig'],                      base:['Vetiver']},
-  amber:       {top:['Bergamot'],       heart:['Vanilla'],                  base:['Amber','Woods']},
-  fleur:       {top:['Peony'],          heart:['Pink Florals'],             base:['Soft Musk']},
-  elegance:    {top:['Soft Citrus'],    heart:['Iris'],                     base:['White Musk','Woods']},
   sauvagenoir: {top:['Bergamot'],       heart:['Spice'],                    base:['Ambroxan']},
   bleuele:     {top:['Citrus'],         heart:['Aromatic Herbs'],           base:['Woods']},
   oudreserve:  {top:['Spice'],          heart:['Oud'],                      base:['Sandalwood']},
@@ -158,8 +138,8 @@ function renderProductCard(p, container){
       ${visual}
       ${p.inspiredBy ? `<div class="inspired-tag">Inspired by ${p.inspiredBy}</div>` : ''}
       <h3>${p.name}</h3>
-      <div class="notes">${p.notes}</div>
-      <div class="size-tag">100 ML</div>
+      ${p.notes ? `<div class="notes">${p.notes}</div>` : ''}
+      <div class="size-tag">${p.inspiredBy ? '100 ML' : '50 ML'}</div>
       <p class="card-desc">${shortDesc(p)}</p>
       ${priceBlock}
     </a>
