@@ -80,7 +80,11 @@
             <span class="pyr-label">${label}</span>
             <span class="pyr-notes">${(pyr[key]||[]).map(n => `<span class="note-chip">${n}</span>`).join('')}</span>
           </div>`).join('')}
-      </div>` : '';
+      </div>` : (product.noteList ? `
+      <div class="pyramid">
+        <h3 class="detail-sub">Fragrance notes</h3>
+        <div class="pyr-row"><span class="pyr-notes">${product.noteList.map(n => `<span class="note-chip">${n}</span>`).join('')}</span></div>
+      </div>` : '');
 
     const profileHTML = `
       <div class="profile-chips">
