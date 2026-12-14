@@ -1470,3 +1470,9 @@ body:has(main > .full-grid) .quiz-band .eyebrow{color:var(--red-on-gold);}
 .hero-film video{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#06241d; border-radius:var(--radius); outline:1px solid var(--gold-accent); outline-offset:10px; box-shadow:0 30px 60px rgba(0,0,0,.35);}
 @media (max-width:900px){ .hero-visual:has(.hero-film){width:min(100%,420px);} }
 @media (max-width:640px){ .hero-visual:has(.hero-film){width:calc(100% - 24px); order:-1; margin-bottom:18px; margin-top:6px;} .hero-film video{outline-offset:6px;} }
+
+/* ===== How it unfolds: numbers instead of bottle photos ===== */
+.journey .stage-visual{display:none;}
+.journey-grid{counter-reset:stage;}
+.journey-stage{counter-increment:stage;}
+.journey-stage::before{content:"0" counter(stage); display:block; font-family:'Cinzel',serif; font-weight:700; font-size:46px; line-height:1; color:var(--gold-accent); margin-bottom:22px;}
