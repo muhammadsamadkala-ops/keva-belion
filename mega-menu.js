@@ -130,6 +130,7 @@
       var path = (location.pathname.split('/').pop() || 'index.html');
       if(path === 'index.html') return nav.querySelector('[data-nav="home"]');
       if(/^(signature-collection|product)\.html$/.test(path) || /-eau-de-parfum\.html$/.test(path)) return triggerFor('shop');
+      if(path === 'our-story.html') return nav.querySelector('[data-nav="about"]');
       return null;
     }
     function placeIndicator(el, instant){

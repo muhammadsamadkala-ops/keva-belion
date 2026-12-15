@@ -126,7 +126,7 @@ function injectHeader(){
       <div class="nav-item"><a class="nav-link" data-nav="home" href="index.html">Home</a></div>
       ${megaTriggerHTML('shop')}
       ${megaTriggerHTML('collections')}
-      <div class="nav-item"><a class="nav-link" data-nav="about" href="index.html#about">About Us</a></div>
+      <div class="nav-item"><a class="nav-link" data-nav="about" href="our-story.html">About Us</a></div>
       <div class="nav-item"><a class="nav-link" data-nav="contact" href="#contact">Contact</a></div>
     </nav>
     <div class="mega" id="mega" aria-hidden="true">
@@ -199,7 +199,7 @@ ${quizBandHtml()}
       <ul>
         <li><a href="signature-collection.html">Signature Collection</a></li>
         ${SHOW_INSPIRED ? '<li><a href="inspired-collection.html">Inspired by Icons</a></li>' : ''}
-        <li><a href="index.html#about">Our story</a></li>
+        <li><a href="our-story.html">Our story</a></li>
         <li><a href="index.html">Home</a></li>
       </ul>
     </div>
