@@ -19,17 +19,17 @@ const PRODUCTS = [
    notes:'Rose · Jasmine · Vanilla · Lavender · Bergamot', noteList:['Rose','Jasmine','Vanilla','Lavender','Bergamot'], image:'assets/products/lady-aura.jpg',
    video:'assets/videos/lady-aura.mp4', videoPoster:'assets/videos/lady-aura-poster.jpg',
    gender:'women',
-   desc:'Lady Aura is a 50 ml Eau de Parfum for her, mixed and bottled by us in Karachi.'},
+   desc:'A floral Eau de Parfum for her. Rose, Jasmine, Vanilla, Lavender and Bergamot.'},
   {id:'nura-men', name:'Nura Men', price:4999, compareAtPrice:7499,
    notes:'Citrus · Coconut · Amber · Patchouli', noteList:['Citrus','Coconut','Amber','Patchouli'], image:'assets/products/nura-men.jpg',
    video:'assets/videos/nura-men.mp4', videoPoster:'assets/videos/nura-men-poster.jpg',
    gender:'men',
-   desc:'Nura Men is a 50 ml Eau de Parfum for him, mixed and bottled by us in Karachi.'},
+   desc:'A fresh Eau de Parfum for him. Citrus, Coconut, Amber and Patchouli.'},
   {id:'zarnish', name:'Zarnish', price:4250, compareAtPrice:6450,
    notes:'Jasmine · Rose · Sandalwood · Musk', noteList:['Jasmine','Rose','Sandalwood','Musk'], image:'assets/products/zarnish.jpg',
    video:'assets/videos/zarnish.mp4', videoPoster:'assets/videos/zarnish-poster.jpg',
    gender:'unisex',
-   desc:'Zarnish is a 50 ml Eau de Parfum for everyone, mixed and bottled by us in Karachi.'},
+   desc:'A warm Eau de Parfum for everyone. Jasmine, Rose, Sandalwood and Musk.'},
 ];
 
 const INSPIRED = [
