@@ -17,7 +17,7 @@ const SHOW_FRAGRANCE_PYRAMID = false;
 
 // ORDERING: the website sends orders to this API, which saves them in the database (Karachi = Cash on Delivery, other cities = advance payment).
 // Leave empty ('') to switch checkout off: the form then says ordering is unavailable and nothing is sent.
-const ORDERS_API_BASE = 'https://kivabelion-api.runasp.net';
+const ORDERS_API_BASE = 'https://kivabelion-live.runasp.net';
 // Placing an order never asks for a payment card or bank details on the website. For other cities we share payment details by phone/WhatsApp.
 const SUBSCRIBE_ENDPOINT = 'https://formsubmit.co/ajax/' + SUBSCRIBE_EMAIL;
 
