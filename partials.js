@@ -3,6 +3,15 @@ const WHATSAPP_NUMBER = '923702203020';      // country code + number, no + or s
 const PHONE_DISPLAY   = '0370 2203020';      // how the number is shown on the site
 const WA_BASE = 'https://wa.me/' + WHATSAPP_NUMBER;
 
+// Advance-payment account shown on the order confirmation screen (orders outside Karachi). Change here to update everywhere.
+const PAYMENT = {
+  bank:    'Raqami Islamic Digital Bank',
+  title:   'MUHAMMAD ASHFAQ RAZA ATTARI',
+  account: '028642994838',
+  iban:    'PK62RQMI0000028642994838',
+  qr:      'assets/payment-qr.png'
+};
+
 // Email updates: each signup is emailed to the address below, and the subscriber gets an automatic welcome email.
 // (Powered by FormSubmit.co — the FIRST signup sends you a one-time activation email; click its link once.)
 const SUBSCRIBE_EMAIL    = 'kivabelion@gmail.com';

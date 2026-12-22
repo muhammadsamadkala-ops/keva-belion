@@ -1476,3 +1476,21 @@ body:has(main > .full-grid) .quiz-band .eyebrow{color:var(--red-on-gold);}
 .journey-grid{counter-reset:stage;}
 .journey-stage{counter-increment:stage;}
 .journey-stage::before{content:"0" counter(stage); display:block; font-family:'Cinzel',serif; font-weight:700; font-size:46px; line-height:1; color:var(--gold-accent); margin-bottom:22px;}
+
+/* ---- Advance payment box (order confirmation) ---- */
+.pay-box{margin:14px 0 6px; padding:16px; border:1px solid var(--line); border-radius:14px; text-align:left;}
+.pay-box h3{font-size:1.05rem; margin:0 0 6px; text-align:center;}
+.pay-lead{font-size:13.5px !important; text-align:center; margin-bottom:10px !important;}
+.pay-row{display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:8px; align-items:center; padding:7px 0; border-top:1px solid var(--line); font-size:14px;}
+.pay-k{color:var(--text-muted); font-size:12.5px; text-transform:uppercase; letter-spacing:.08em;}
+.pay-v{font-weight:600; font-size:13.5px; overflow-wrap:anywhere; user-select:all;}
+.pay-copy{background:none; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; color:inherit; min-height:32px;}
+.pay-qr{display:flex; flex-direction:column; align-items:center; gap:6px; margin:12px 0;}
+.pay-qr img{width:200px; max-width:100%; height:auto; background:#fff; border-radius:10px; padding:6px;}
+.pay-qr-dl{font-size:12.5px; text-decoration:underline;}
+.pay-tid-label{display:block; font-size:13px; margin:8px 0 4px;}
+.pay-tid-label span{color:var(--text-muted);}
+.pay-tid{width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; background:transparent; color:inherit;}
+.pay-wa{display:block; text-align:center; margin-top:12px; text-decoration:none;}
+.pay-fine{font-size:12.5px !important; margin-top:10px !important; text-align:center;}
+@media (max-width:480px){ .pay-row{grid-template-columns:1fr auto;} .pay-k{grid-column:1 / -1;} }

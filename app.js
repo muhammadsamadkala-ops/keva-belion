@@ -275,7 +275,7 @@ function checkoutFormHTML(){
         <div class="pay-options">
           <div class="pay-option active" id="payOption">Enter your city to see your payment method</div>
         </div>
-        <p class="pay-note" id="payNote"><strong>Karachi:</strong> Cash on Delivery, pay when your order arrives. <strong>Other cities:</strong> advance payment. We will contact you to share the payment details.</p>
+        <p class="pay-note" id="payNote"><strong>Karachi:</strong> Cash on Delivery, pay when your order arrives. <strong>Other cities:</strong> advance payment. The payment details are shown as soon as you place your order.</p>
       </div>
       <div class="checkout-status" id="checkoutStatus" role="alert" aria-live="assertive"></div>
       <button type="submit" class="btn btn-primary modal-submit" id="placeOrderBtn">Place order</button>
@@ -292,10 +292,10 @@ function updateCheckoutTotals(){
   if(po && pn){
     if(!city){
       po.textContent = 'Enter your city to see your payment method';
-      pn.innerHTML = '<strong>Karachi:</strong> Cash on Delivery, pay when your order arrives. <strong>Other cities:</strong> advance payment. We will contact you to share the payment details.';
+      pn.innerHTML = '<strong>Karachi:</strong> Cash on Delivery, pay when your order arrives. <strong>Other cities:</strong> advance payment. The payment details are shown as soon as you place your order.';
     } else if(isAdvanceCity(city)){
       po.textContent = 'Advance payment';
-      pn.innerHTML = 'For orders outside Karachi, payment is made <strong>in advance</strong>. After you place your order, <strong>we will contact you to share the payment details</strong>. Your order is shipped once we receive your payment.';
+      pn.innerHTML = 'For orders outside Karachi, payment is made <strong>in advance</strong>. After you place your order, <strong>the payment details appear on your confirmation screen</strong>. Your order is shipped once we receive your payment.';
     } else {
       po.textContent = 'Cash on Delivery';
       pn.innerHTML = 'Your order is <strong>unpaid until it is delivered</strong>. Please keep the exact amount in cash ready.';
@@ -337,6 +337,44 @@ function isSavedOrder(d){
     && typeof d.total === 'number' && Array.isArray(d.items) && d.items.length > 0;
 }
 
+// ---------- ADVANCE PAYMENT DETAILS (shown after an order outside Karachi is placed) ----------
+function paymentBlockHTML(order){
+  const amt = 'PKR ' + Number(order.total).toLocaleString();
+  const row = (label, val, copy) => `<div class="pay-row"><span class="pay-k">${label}</span><span class="pay-v" id="pv-${copy||''}">${escHTML(val)}</span>${copy ? `<button type="button" class="pay-copy" data-copy="${escHTML(val)}">Copy</button>` : ''}</div>`;
+  return `
+    <div class="pay-box">
+      <h3>Pay ${amt} in advance</h3>
+      <p class="pay-lead">Send the amount to the account below by bank transfer, Raast or any banking app. We ship your order once the payment is received.</p>
+      ${row('Bank', PAYMENT.bank)}
+      ${row('Account title', PAYMENT.title)}
+      ${row('Account number', PAYMENT.account, 'acc')}
+      ${row('IBAN', PAYMENT.iban, 'iban')}
+      <div class="pay-qr"><img src="${PAYMENT.qr}" width="200" height="200" alt="QR code to pay Kiva Belion" loading="lazy"><a class="pay-qr-dl" href="${PAYMENT.qr}" download="kiva-belion-payment-qr.png">Save QR image</a></div>
+      <label class="pay-tid-label" for="payTid">Transaction ID <span>(optional)</span></label>
+      <input type="text" id="payTid" class="pay-tid" maxlength="40" autocomplete="off" placeholder="e.g. from your payment receipt">
+      <a class="btn btn-primary pay-wa" id="payWa" href="#" target="_blank" rel="noopener">I have paid · WhatsApp screenshot</a>
+      <p class="pay-fine">Mention your order reference <strong>${escHTML(order.orderNumber)}</strong> with the payment. We confirm every payment with you on your phone / WhatsApp.</p>
+    </div>`;
+}
+
+function wirePaymentBlock(order){
+  const wa = modalBox.querySelector('#payWa'), tid = modalBox.querySelector('#payTid');
+  if(!wa) return;
+  const upd = () => {
+    const t = tid ? tid.value.trim() : '';
+    const msg = 'Hi Kiva Belion! I have paid PKR ' + Number(order.total).toLocaleString() + ' for order ' + order.orderNumber + '.' + (t ? ' Transaction ID: ' + t + '.' : '') + ' I am sending the payment screenshot.';
+    wa.href = WA_BASE + '?text=' + encodeURIComponent(msg);
+  };
+  upd();
+  if(tid) tid.addEventListener('input', upd);
+  modalBox.querySelectorAll('.pay-copy').forEach(btn => btn.addEventListener('click', async () => {
+    const v = btn.getAttribute('data-copy');
+    try{ await navigator.clipboard.writeText(v); }
+    catch(e){ const r = document.createRange(); const el = btn.previousElementSibling; r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = old; }, 1500);
+  }));
+}
+
 function showOrderConfirmation(order, city){
   const rows = order.items.map(i => `<li><span class="cs-name">${escHTML(i.name)} <span class="cs-qty">× ${Number(i.quantity)}</span></span><span class="cs-amt">PKR ${Number(i.lineTotal).toLocaleString()}</span></li>`).join('');
   const fee = `<div class="cs-row"><span>Delivery</span><span>${Number(order.shippingFee) > 0 ? 'PKR ' + Number(order.shippingFee).toLocaleString() : 'Free'}</span></div>`;
@@ -353,13 +391,13 @@ function showOrderConfirmation(order, city){
         ${fee}
         <div class="cs-total"><span>Total</span><strong>PKR ${Number(order.total).toLocaleString()}</strong></div>
       </div>
-      ${order.paymentMethod === 'AdvancePayment'
-        ? `<p><strong>Advance payment</strong> — <strong>PKR ${Number(order.total).toLocaleString()}</strong> is due before your order is shipped. <strong>We will contact you shortly on your phone / WhatsApp to share the payment details.</strong> Your order is shipped once we receive your payment.</p>`
-        : `<p><strong>Cash on Delivery</strong> — unpaid until delivery. Please keep <strong>PKR ${Number(order.total).toLocaleString()}</strong> in cash ready.</p>`}
+      ${order.paymentMethod === 'AdvancePayment' ? paymentBlockHTML(order) :
+        `<p><strong>Cash on Delivery</strong> — unpaid until delivery. Please keep <strong>PKR ${Number(order.total).toLocaleString()}</strong> in cash ready.</p>`}
       <p style="margin-top:8px;">Please save your order reference in case you need to contact us.</p>
       <div><button class="btn btn-primary" style="margin-top:16px;" id="closeConfirm">Continue shopping</button></div>
     </div>
   `;
+  if(order.paymentMethod === 'AdvancePayment') wirePaymentBlock(order);
   modalBox.querySelector('#closeConfirm').addEventListener('click', closeCheckout);
   modalBox.querySelector('#checkoutCloseBtn2').addEventListener('click', closeCheckout);
   const ref = modalBox.querySelector('#orderRef'); if(ref){ ref.setAttribute('tabindex','-1'); ref.focus(); }
