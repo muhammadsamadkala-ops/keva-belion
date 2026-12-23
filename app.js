@@ -224,13 +224,28 @@ function attemptKeyFor(signature){
   return checkoutAttempt.key;
 }
 
+// ---------- CITY DROPDOWN ----------
+// Karachi first (free delivery + Cash on Delivery); every other city is advance payment. "Other city" lets the customer type any city not listed.
+const CHECKOUT_CITIES = ['Karachi','Lahore','Islamabad','Rawalpindi','Faisalabad','Multan','Hyderabad','Peshawar','Quetta','Gujranwala','Sialkot','Sargodha','Bahawalpur','Sukkur','Larkana','Mardan','Abbottabad','Gujrat','Sheikhupura','Jhelum','Rahim Yar Khan','Sahiwal','Okara','Dera Ghazi Khan','Kasur','Chiniot','Mirpur Khas','Nawabshah','Mirpur (AJK)','Muzaffarabad','Gilgit'];
+function cityControlsHTML(){
+  return '<select id="fcity" autocomplete="address-level2" required><option value="">Select your city</option>' +
+    CHECKOUT_CITIES.map(c => '<option value="' + escHTML(c) + '">' + escHTML(c) + '</option>').join('') +
+    '<option value="__other">Other city…</option></select>' +
+    '<input type="text" id="fcityOther" maxlength="100" placeholder="Type your city" autocomplete="off" hidden style="margin-top:8px">';
+}
+function getCityValue(){
+  const sel = modalBox.querySelector('#fcity'); if(!sel) return '';
+  if(sel.value === '__other'){ const o = modalBox.querySelector('#fcityOther'); return o ? o.value.trim() : ''; }
+  return sel.value.trim();
+}
+
 function validateCheckout(v){
   const e = {};
   if(v.name.length < 2 || v.name.length > 150 || !/[A-Za-zÀ-ɏ؀-ۿ]/.test(v.name)) e.fname = 'Please enter your full name.';
   if(!CHECKOUT_PHONE_ALLOWED.test(v.phone) || !CHECKOUT_PHONE_COMPACT.test(compactPhone(v.phone))) e.fphone = 'Please enter a valid phone number, for example 0300 1234567.';
   if(!v.email || v.email.length > 254 || !CHECKOUT_EMAIL.test(v.email)) e.femail = 'Please enter a valid email address.';
   if(v.address.length < 10 || v.address.length > 200) e.faddress = 'Please enter your complete delivery address (house, street, area).';
-  if(v.city.length < 2 || v.city.length > 100) e.fcity = 'Please enter your city.';
+  if(v.city.length < 2 || v.city.length > 100) e.fcity = 'Please select your city.';
   if(v.giftMessage.length > 200) e.fgiftmsg = 'The gift message can be at most 200 characters.';
   return e;
 }
@@ -264,7 +279,7 @@ function checkoutFormHTML(){
       ${field('fphone','Phone number','<input type="tel" id="fphone" autocomplete="tel" inputmode="tel" maxlength="30" required placeholder="03XX XXXXXXX">')}
       ${field('femail','Email address','<input type="email" id="femail" autocomplete="email" maxlength="254" required placeholder="you@example.com">')}
       ${field('faddress','Complete delivery address','<input type="text" id="faddress" autocomplete="street-address" maxlength="200" required placeholder="House / flat, street, area">')}
-      ${field('fcity','City','<input type="text" id="fcity" autocomplete="address-level2" maxlength="100" required placeholder="Karachi">')}
+      ${field('fcity','City',cityControlsHTML())}
       <div class="field gift-field">
         <label class="gift-check"><input type="checkbox" id="fgift"> This order is a gift</label>
         <textarea id="fgiftmsg" rows="2" maxlength="200" placeholder="Message for the recipient (optional)" hidden></textarea>
@@ -284,8 +299,8 @@ function checkoutFormHTML(){
 }
 
 function updateCheckoutTotals(){
-  const cityEl = modalBox.querySelector('#fcity'); if(!cityEl) return;
-  const city = cityEl.value.trim();
+  if(!modalBox.querySelector('#fcity')) return;
+  const city = getCityValue();
   const d = modalBox.querySelector('#csDelivery'), t = modalBox.querySelector('#csTotal');
   if(!d || !t) return;
   const po = modalBox.querySelector('#payOption'), pn = modalBox.querySelector('#payNote'), pb = modalBox.querySelector('#placeOrderBtn');
@@ -328,7 +343,7 @@ function showFieldErrors(errors){
 function setCheckoutBusy(busy){
   checkoutBusy = busy;
   const btn = modalBox.querySelector('#placeOrderBtn');
-  if(btn){ btn.disabled = busy; btn.textContent = busy ? 'Placing your order…' : placeButtonLabel((modalBox.querySelector('#fcity')||{}).value); }
+  if(btn){ btn.disabled = busy; btn.textContent = busy ? 'Placing your order…' : placeButtonLabel(getCityValue()); }
   const form = modalBox.querySelector('#checkoutForm'); if(form) form.setAttribute('aria-busy', busy ? 'true' : 'false');
 }
 // A response only counts as "order saved" when it has the shape of a real order from the server.
@@ -413,7 +428,7 @@ async function submitOrder(){
     phone: modalBox.querySelector('#fphone').value.trim(),
     email: modalBox.querySelector('#femail').value.trim(),
     address: modalBox.querySelector('#faddress').value.trim(),
-    city: modalBox.querySelector('#fcity').value.trim(),
+    city: getCityValue(),
     gift: modalBox.querySelector('#fgift').checked,
     giftMessage: modalBox.querySelector('#fgiftmsg').value.trim(),
   };
@@ -498,7 +513,15 @@ function openCheckout(){
   const giftMsg = modalBox.querySelector('#fgiftmsg');
   giftBox.addEventListener('change', ()=>{ giftMsg.hidden = !giftBox.checked; });
   modalBox.querySelector('#checkoutForm').addEventListener('submit', e=>{ e.preventDefault(); submitOrder(); });
-  modalBox.querySelector('#fcity').addEventListener('input', updateCheckoutTotals);
+  const citySel = modalBox.querySelector('#fcity'), cityOther = modalBox.querySelector('#fcityOther');
+  citySel.addEventListener('change', () => {
+    const other = citySel.value === '__other';
+    cityOther.hidden = !other;
+    if(other) cityOther.focus(); else cityOther.value = '';
+    updateCheckoutTotals();
+  });
+  citySel.addEventListener('input', updateCheckoutTotals);
+  cityOther.addEventListener('input', updateCheckoutTotals);
 }
 function closeCheckout(){
   if(!checkoutModal || checkoutBusy) return;                // not while an order is being sent
