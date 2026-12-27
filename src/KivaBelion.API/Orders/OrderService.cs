@@ -1,5 +1,6 @@
 using KivaBelion.API.Data;
 using KivaBelion.API.Data.Entities;
+using KivaBelion.API.Notifications;
 using Microsoft.EntityFrameworkCore;
 
 namespace KivaBelion.API.Orders;
@@ -27,7 +28,7 @@ public sealed class PlaceOrderResult
 /// Places Cash on Delivery orders. Everything that matters (prices, totals, product existence, stock)
 /// is decided here from the database, never from numbers sent by the browser.
 /// </summary>
-public sealed class OrderService(KivaBelionDbContext db, IConfiguration config, ILogger<OrderService> logger)
+public sealed class OrderService(KivaBelionDbContext db, IConfiguration config, ILogger<OrderService> logger, IOrderNotifier? notifier = null)
 {
     public static OrderDto ToDto(Order o) => new(
         o.OrderNumber,
@@ -202,6 +203,20 @@ public sealed class OrderService(KivaBelionDbContext db, IConfiguration config, 
 
         logger.LogInformation("Order {OrderNumber} created: {ItemCount} line(s), total {Total} PKR, test={IsTest}",
             order.OrderNumber, order.Items.Count, order.Total, order.IsTestOrder);
+
+        // Tell the shop owner. This only starts a background send and never affects the customer's order.
+        try
+        {
+            notifier?.NotifyNewOrder(new OrderNotification(
+                order.OrderNumber, order.IsTestOrder, order.PaymentMethod.ToString(), fullName, phone,
+                order.ShipCity, order.Total,
+                order.Items.Select(i => new OrderNotificationLine(i.ProductName, i.Quantity)).ToList()));
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not hand order {OrderNumber} to the notifier.", order.OrderNumber);
+        }
+
         return new PlaceOrderResult { Outcome = PlaceOrderOutcome.Created, Order = ToDto(order) };
     }
 

@@ -34,6 +34,9 @@ builder.Services.AddSingleton<IPasswordHasher<AdminUser>, PasswordHasher<AdminUs
 builder.Services.AddScoped<IAdminUserStore, EfAdminUserStore>();
 builder.Services.AddScoped<AdminAuthService>();
 builder.Services.AddScoped<KivaBelion.API.Orders.OrderService>();   // Cash on Delivery orders
+// New-order email to the shop owner (off unless Notifications:Email:Enabled is true and the SMTP settings are set).
+builder.Services.AddOptions<KivaBelion.API.Notifications.EmailNotificationOptions>().BindConfiguration("Notifications:Email");
+builder.Services.AddSingleton<KivaBelion.API.Notifications.IOrderNotifier, KivaBelion.API.Notifications.EmailOrderNotifier>();
 builder.Services.AddSingleton<ITokenService, TokenService>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
