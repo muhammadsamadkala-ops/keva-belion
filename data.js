@@ -161,3 +161,85 @@ function renderProductCard(p, container){
    Format: {name:'Ali R.', city:'Karachi', product:'Noir', rating:5, text:'Their own words.'}
    While this list is empty, the site shows an honest "be the first" message instead. */
 const REVIEWS = [];
+
+/* ============ LIVE CATALOG (prices, names and sold-out status from the shop's database) ============
+   This file stays the fallback and keeps everything the database does not hold (videos, notes, compare-at prices...).
+   1) On every page load the last good answer from the shop's API (kept in this browser) is applied at once.
+   2) In the background the API is asked again. If something changed, the page reloads ONCE to show it.
+   If the API is slow, empty or unreachable, nothing changes: the site simply shows the values above.
+   Description and notes are NOT taken from the database (brand text is only changed here, with approval). */
+(function liveCatalog(){
+  var KEY = 'kb_catalog_v1', MAX_AGE = 7*24*3600*1000, RECHECK_AFTER = 2*60*1000, TIMEOUT = 8000;
+  var base = PRODUCTS.map(function(p){ return {p:p, price:p.price, name:p.name, image:p.image, soldOut:!!p.soldOut}; });
+
+  function okImage(s){ return typeof s === 'string' && /^(assets\/[A-Za-z0-9._\/-]+|https:\/\/[^\s"'<>]+)$/.test(s); }
+  function slim(list){
+    return list.filter(function(x){ return x && typeof x.slug === 'string'; }).map(function(x){
+      return {slug:x.slug, name:typeof x.name === 'string' ? x.name.trim() : '', price:Number(x.price), image:x.imageUrl || '', sold:!!x.soldOut};
+    });
+  }
+  // What the shop shows for a given answer (null answer = data.js only)
+  function view(items){
+    var by = {}; (items || []).forEach(function(i){ by[i.slug] = i; });
+    return base.map(function(b){
+      var v = {id:b.p.id, price:b.price, name:b.name, image:b.image, soldOut:b.soldOut};
+      if(items){
+        var a = by[b.p.id];
+        if(!a){ v.soldOut = true; }                       // not (or no longer) in the database: it cannot be ordered
+        else {
+          if(isFinite(a.price) && a.price > 0) v.price = a.price;
+          if(a.name) v.name = a.name;
+          if(okImage(a.image)) v.image = a.image;
+          if(a.sold) v.soldOut = true;
+        }
+      }
+      return v;
+    });
+  }
+  function show(views){
+    views.forEach(function(v, i){
+      var p = base[i].p;
+      p.price = v.price; p.name = v.name; p.image = v.image;
+      if(v.soldOut) p.soldOut = true;
+      if(p.compareAtPrice && p.compareAtPrice <= p.price) delete p.compareAtPrice;   // no fake "sale" when the price is not lower
+    });
+  }
+  function sig(views){ return JSON.stringify(views); }
+
+  var cache = null;
+  try{
+    var raw = window.localStorage.getItem(KEY), d = raw ? JSON.parse(raw) : null;
+    if(d && d.v === 1 && Array.isArray(d.items) && d.items.length && (Date.now() - d.t) < MAX_AGE) cache = d;
+  } catch(e){}
+  var shown = view(cache ? cache.items : null);
+  show(shown);
+
+  function reloadOnce(){
+    try{
+      if(window.sessionStorage.getItem('kb_catalog_reload')) return;
+      window.sessionStorage.setItem('kb_catalog_reload', '1');
+    } catch(e){ return; }
+    // never interrupt someone who is checking out or looking at the bag
+    if(document.querySelector('#checkoutModal.show, #cartDrawer.show, .cart-drawer.show')) return;
+    window.location.reload();
+  }
+
+  function refresh(){
+    if(typeof ORDERS_API_BASE !== 'string' || !ORDERS_API_BASE || typeof window.fetch !== 'function') return;
+    if(cache && (Date.now() - cache.t) < RECHECK_AFTER) return;           // asked very recently
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, TIMEOUT) : null;
+    fetch(ORDERS_API_BASE + '/api/v1/products', {headers:{'Accept':'application/json'}, signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ if(!r.ok) throw new Error('status ' + r.status); return r.json(); })
+      .then(function(list){
+        if(!Array.isArray(list) || !list.length) return;                  // never trust an empty or odd answer
+        var fresh = slim(list); if(!fresh.length) return;
+        var next = view(fresh);
+        try{ window.localStorage.setItem(KEY, JSON.stringify({v:1, t:Date.now(), items:fresh})); } catch(e){}
+        if(sig(next) !== sig(shown)) reloadOnce();
+      })
+      .catch(function(){ /* offline or API asleep: keep what is shown */ })
+      .then(function(){ if(timer) clearTimeout(timer); });
+  }
+  if(document.readyState === 'complete') refresh(); else window.addEventListener('load', refresh);
+})();
