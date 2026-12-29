@@ -124,6 +124,7 @@ function injectHeader(){
   if(!el) return;
   el.outerHTML = `
 <a class="skip-link" href="#main">Skip to main content</a>
+<div class="announce-bar" role="region" aria-label="Store announcements"><div class="announce-slides"><span class="announce-slide is-active">Free delivery in Karachi</span><span class="announce-slide">Cash on Delivery</span><span class="announce-slide">7-day returns</span></div><button type="button" class="announce-toggle" aria-label="Pause announcements" aria-pressed="false">&#10074;&#10074;</button></div>
 <header class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="logo-chip wordmark-link" aria-label="Kiva Belion home">
@@ -154,6 +155,31 @@ function injectHeader(){
   </div>
 </header>
 `;
+  initAnnounceBar();
+}
+
+// Top announcement bar: shows one message at a time, with a pause button.
+function initAnnounceBar(){
+  const bar = document.querySelector('.announce-bar');
+  if(!bar) return;
+  const slides = bar.querySelectorAll('.announce-slide');
+  const btn = bar.querySelector('.announce-toggle');
+  if(slides.length < 2) return;
+  let i = 0, paused = false, hover = false;
+  setInterval(function(){
+    if(paused || hover) return;
+    slides[i].classList.remove('is-active');
+    i = (i + 1) % slides.length;
+    slides[i].classList.add('is-active');
+  }, 3500);
+  bar.addEventListener('mouseenter', function(){ hover = true; });
+  bar.addEventListener('mouseleave', function(){ hover = false; });
+  if(btn) btn.addEventListener('click', function(){
+    paused = !paused;
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
+    btn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+  });
 }
 
 // "Find your scent" band, shown above the newsletter on the shop and product pages (same wording as the Shop menu).
