@@ -57,6 +57,45 @@ public sealed class OrderService(KivaBelionDbContext db, IConfiguration config, 
             : "Unpaid - pay cash on delivery",
     };
 
+    /// <summary>
+    /// Last 10 digits of a phone number, so "0300 1234567", "+92 300 1234567" and "3001234567" all match.
+    /// Returns null when there are too few digits to be a phone number.
+    /// </summary>
+    public static string? PhoneKey(string? phone)
+    {
+        if (string.IsNullOrWhiteSpace(phone)) return null;
+        var digits = new string(phone.Where(char.IsDigit).ToArray());
+        if (digits.Length < 9) return null;
+        return digits.Length >= 10 ? digits.Substring(digits.Length - 10) : digits;
+    }
+
+    /// <summary>
+    /// Finds an order for the "Track your order" page. Both the order number and the phone number used
+    /// when ordering must match. Any mismatch returns null, so the page can never reveal that an order exists.
+    /// </summary>
+    public async Task<TrackedOrderDto?> TrackAsync(string? orderNumber, string? phone, CancellationToken ct)
+    {
+        var number = (orderNumber ?? "").Trim().ToUpperInvariant();
+        var typedPhone = PhoneKey(phone);
+        if (number.Length < 6 || number.Length > 30 || typedPhone is null) return null;
+
+        var order = await db.Orders.AsNoTracking().Include(o => o.Items)
+            .FirstOrDefaultAsync(o => o.OrderNumber == number, ct);
+        if (order is null || PhoneKey(order.ShipPhone) != typedPhone) return null;
+
+        return new TrackedOrderDto(
+            order.OrderNumber,
+            order.Status.ToString(),
+            order.PaymentMethod.ToString(),
+            PaymentStatusText(order),
+            order.CurrencyCode,
+            order.ShippingFee,
+            order.Total,
+            order.Items.Select(i => new OrderLineDto(i.ProductName, i.Quantity, i.UnitPrice, i.LineTotal)).ToList(),
+            order.CreatedAtUtc,
+            order.UpdatedAtUtc);
+    }
+
     public async Task<PlaceOrderResult> PlaceAsync(CreateOrderRequest request, string? idempotencyKey, CancellationToken ct)
     {
         if (!config.GetValue("Features:OrdersEnabled", false))

@@ -241,6 +241,7 @@ ${quizBandHtml()}
     <div>
       <h3>Support</h3>
       <ul>
+        <li><a href="track-order.html">Track your order</a></li>
         <li><a href="returns.html">Shipping &amp; returns</a></li>
         <li><a href="quiz.html">Find your scent</a></li>
         <li><a href="faq.html">FAQs</a></li>

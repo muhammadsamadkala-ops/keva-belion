@@ -62,3 +62,27 @@ public sealed record OrderDto(
     IReadOnlyList<OrderLineDto> Items,
     DateTimeOffset CreatedAtUtc,
     bool IsTestOrder);
+
+
+/// <summary>What the customer types on the "Track your order" page.</summary>
+public sealed class TrackOrderRequest
+{
+    public string? OrderNumber { get; set; }
+    public string? Phone { get; set; }
+}
+
+/// <summary>
+/// What the tracking page gets back. It deliberately has no name, phone, email or address:
+/// only the order number and the phone number together unlock it, and it still shows no personal details.
+/// </summary>
+public sealed record TrackedOrderDto(
+    string OrderNumber,
+    string Status,
+    string PaymentMethod,
+    string PaymentStatus,
+    string Currency,
+    decimal ShippingFee,
+    decimal Total,
+    IReadOnlyList<OrderLineDto> Items,
+    DateTimeOffset CreatedAtUtc,
+    DateTimeOffset UpdatedAtUtc);

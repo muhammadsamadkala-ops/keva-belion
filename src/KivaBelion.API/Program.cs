@@ -109,6 +109,14 @@ builder.Services.AddRateLimiter(options =>
             context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             _ => new FixedWindowRateLimiterOptions { PermitLimit = permits, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 });
     });
+    // Order tracking: a few lookups per minute per IP address, so nobody can guess order numbers (setting RateLimiting:TrackPermitPerMinute).
+    options.AddPolicy("track", context =>
+    {
+        var permits = context.RequestServices.GetRequiredService<IConfiguration>().GetValue("RateLimiting:TrackPermitPerMinute", 10);
+        return RateLimitPartition.GetFixedWindowLimiter(
+            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = permits, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 });
+    });
     options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
         RateLimitPartition.GetFixedWindowLimiter(
             context.Connection.RemoteIpAddress?.ToString() ?? "unknown",

@@ -9,6 +9,23 @@ namespace KivaBelion.API.Controllers;
 [Route("api/v1/orders")]
 public sealed class OrdersController(OrderService orders) : ControllerBase
 {
+    /// <summary>Order status for the "Track your order" page. POST so the phone number never sits in a URL.</summary>
+    [HttpPost("track")]
+    [EnableRateLimiting("track")]
+    public async Task<IActionResult> Track([FromBody] TrackOrderRequest? request, CancellationToken cancellationToken)
+    {
+        var order = await orders.TrackAsync(request?.OrderNumber, request?.Phone, cancellationToken);
+        if (order is null)
+        {
+            return NotFound(new ProblemDetails
+            {
+                Status = StatusCodes.Status404NotFound,
+                Title = "We could not find an order with that number and phone number.",
+            });
+        }
+        return Ok(order);
+    }
+
     [HttpPost]
     [EnableRateLimiting("checkout")]
     public async Task<IActionResult> Create(
